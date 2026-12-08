@@ -1430,3 +1430,51 @@ html.kn-js .kn-reveal.is-in {
     transition: none;
   }
 }
+
+.kn-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--kn-muted);
+}
+
+.kn-crumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.kn-crumb a:hover {
+  color: var(--kn-ink);
+}
+
+.shopify-payment-button__button--unbranded {
+  background: transparent !important;
+  color: var(--kn-ink) !important;
+  border: 1px solid var(--kn-ink) !important;
+  border-radius: 2px !important;
+}
+
+.shopify-payment-button__button--unbranded:hover {
+  background: var(--kn-ink) !important;
+  color: var(--kn-paper) !important;
+}
+
+#header-component[transparent]:not([data-sticky-state='active']) {
+  --header-border-color: transparent;
+  border-color: transparent;
+}
+
+#header-component[transparent]:not([data-sticky-state='active']) .header__row {
+  border-color: transparent;
+}
+
+.footer .jumbo-text {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+@media screen and (max-width: 749px) {
+  .product-grid > .product-grid__item:nth-child(5n + 3) {
+    grid-column: 1 / -1;
+  }
+}
