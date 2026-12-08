@@ -13,6 +13,7 @@ import {
 } from '@theme/utilities';
 import { Scroller, scrollIntoView } from '@theme/scrolling';
 import { SlideshowSelectEvent } from '@theme/events';
+import { getIntersectionRoot } from '@theme/scroll-container';
 
 // The threshold for determining visibility of slides.
 const SLIDE_VISIBLITY_THRESHOLD = 0.7;
@@ -62,7 +63,8 @@ class SlideshowViewportObserver {
           }
         },
         {
-          rootMargin: '100px',
+          root: getIntersectionRoot(),
+          rootMargin: '900px 0px',
         }
       );
     }

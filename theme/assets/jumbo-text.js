@@ -1,6 +1,6 @@
 import { ResizeNotifier, prefersReducedMotion, yieldToMainThread } from '@theme/utilities';
 import { Component } from '@theme/component';
-import { getScrollContainer, getScrollTop } from '@theme/scroll-container';
+import { getScrollContainer, getScrollTop, getIntersectionRoot } from '@theme/scroll-container';
 
 /**
  * A custom element that automatically sizes text to fit its container width.
@@ -22,6 +22,7 @@ class JumboText extends Component {
     super.disconnectedCallback();
     this.#resizeObserver.disconnect();
     this.#intersectionObserver?.disconnect();
+    this.#sizeObserver?.disconnect();
 
     window.removeEventListener('resize', this.#windowResizeListener);
     document.fonts?.removeEventListener('loadingdone', this.#fontsLoadedListener);
@@ -67,7 +68,20 @@ class JumboText extends Component {
     );
 
     this.#intersectionObserver?.observe(this);
+
+    this.#sizeObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries[entries.length - 1]?.isIntersecting) return;
+        this.#sizeObserver?.disconnect();
+        if (this.#firstResize) this.#handleResize(this.getBoundingClientRect().width);
+      },
+      { root: getIntersectionRoot(), rootMargin: '1600px 0px' }
+    );
+    this.#sizeObserver.observe(this);
   }
+
+  /** @type {IntersectionObserver | null} */
+  #sizeObserver = null;
 
   /**
    * Calculates the optimal font size to make the text fit the container.

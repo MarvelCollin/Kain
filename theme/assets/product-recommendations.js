@@ -1,5 +1,6 @@
 import { Component } from '@theme/component';
 import { morphSection } from '@theme/section-renderer';
+import { getIntersectionRoot } from '@theme/scroll-container';
 
 class ProductRecommendations extends Component {
   /**
@@ -13,7 +14,7 @@ class ProductRecommendations extends Component {
       observer.disconnect();
       this.#loadRecommendations();
     },
-    { rootMargin: '0px 0px 400px 0px' }
+    { root: getIntersectionRoot(), rootMargin: '0px 0px 1600px 0px' }
   );
 
   /**
