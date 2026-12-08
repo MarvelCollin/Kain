@@ -1638,3 +1638,7 @@ product-recommendations[data-recommendations-performed='false'] {
   font-size: 15px;
   line-height: 1.5;
 }
+
+slideshow-component.resource-list__carousel > slideshow-container > slideshow-slides > slideshow-slide.resource-list__slide {
+  content-visibility: visible;
+}
