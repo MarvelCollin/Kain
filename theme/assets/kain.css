@@ -1489,7 +1489,7 @@ html.kn-js .kn-reveal.is-in {
 }
 
 @media screen and (max-width: 749px) {
-  .product-grid > .product-grid__item:nth-child(5n + 3) {
+  .product-grid > :nth-child(5n + 3 of .product-grid__item) {
     grid-column: 1 / -1;
   }
 }

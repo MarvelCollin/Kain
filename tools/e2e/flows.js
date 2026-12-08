@@ -2,7 +2,7 @@ import { launch, context, BASE, OUT, scrollTo } from './lib.js';
 import fs from 'fs';
 fs.mkdirSync(OUT, { recursive: true });
 const width = Number(process.argv[2] || 1440);
-const only = process.argv[3];
+const only = process.argv[3] ? process.argv[3].split(',') : null;
 const mobile = width < 700;
 const tag = mobile ? 'm' : 'd';
 const results = [];
@@ -12,7 +12,7 @@ const errors = [];
 page.on('pageerror', (e) => errors.push(e.message));
 const shot = (n) => page.screenshot({ path: `${OUT}flow-${tag}-${n}.jpg`, type: 'jpeg', quality: 55 });
 async function step(name, fn) {
-  if (only && !name.startsWith(only)) return;
+  if (only && !only.includes(name)) return;
   try {
     const note = await fn();
     results.push(`PASS ${name}${note ? ' :: ' + note : ''}`);
@@ -42,7 +42,7 @@ await step('nav', async () => {
 
 await step('search', async () => {
   await go('/');
-  await page.locator('#header-component button[aria-label="Search"]').first().click();
+  await page.locator('button.header-actions__action[aria-label="Search"]:visible').first().click();
   const input = page.locator('input[type="search"]:visible').first();
   await input.waitFor({ timeout: 5000 });
   await input.fill('linen');
@@ -62,15 +62,16 @@ await step('filter', async () => {
     await page.getByRole('button', { name: /filter/i }).first().click();
     await page.waitForTimeout(600);
   }
-  const panel = page.locator('details.facets__panel:visible', { hasText: 'Color' }).first();
-  await panel.locator('summary').click();
+  const panel = page.locator('details:visible', { has: page.locator('summary', { hasText: /^\s*Color/ }) }).first();
+  if (!(await panel.evaluate((d) => d.open))) await panel.locator('summary').first().click();
   await page.locator('label:visible', { hasText: /^\s*Indigo/ }).first().click();
   await page.waitForURL(/filter\.v\.option\.color=Indigo/i, { timeout: 8000 });
   if (mobile) {
-    const apply = page.getByRole('button', { name: /show|apply|view/i }).filter({ hasText: /result|item|product|apply|show/i }).first();
+    const apply = page.getByRole('button', { name: /^See \d+ items?/ }).first();
     if (await apply.isVisible().catch(() => false)) await apply.click();
   }
-  await page.waitForTimeout(1500);
+  await page.waitForFunction((b) => document.querySelectorAll('li.product-grid__item').length < b, before, { timeout: 10000 }).catch(() => {});
+  await page.waitForTimeout(1200);
   const after = await page.locator('li.product-grid__item').count();
   await shot('filter');
   if (!(after < before && after > 0)) throw new Error(`grid ${before} -> ${after}`);
@@ -83,11 +84,18 @@ await step('sort', async () => {
   const nums = prices.map((t) => parseFloat(t.replace(/[^0-9.]/g, ''))).filter((n) => !isNaN(n));
   const sorted = nums.every((v, i) => i === 0 || v >= nums[i - 1]);
   await go('/collections/all');
-  const sel = page.locator('select.sorting-filter__select').first();
-  if (await sel.count()) {
-    await sel.selectOption('price-descending').catch(() => {});
-    await page.waitForURL(/sort_by=price-descending/, { timeout: 8000 });
+  if (mobile) {
+    await page.getByRole('button', { name: /filter/i }).first().click();
+    await page.waitForTimeout(600);
+    await page.locator('select.sorting-filter__select:visible').first().selectOption('price-descending');
+    await page.waitForTimeout(800);
+    const apply = page.getByRole('button', { name: /^See \d+ items?/ }).first();
+    if (await apply.isVisible().catch(() => false)) await apply.click();
+  } else {
+    await page.locator('summary:visible', { hasText: 'Sort' }).last().click();
+    await page.locator('label:visible', { hasText: 'Price, high to low' }).first().click();
   }
+  await page.waitForURL(/sort_by=price-descending/, { timeout: 8000 });
   if (!sorted) throw new Error('prices not ascending: ' + nums.join(','));
   return `price-ascending order ${nums.slice(0, 5).join(', ')}..., sort select updates URL to price-descending`;
 });
@@ -98,7 +106,8 @@ await step('quickadd', async () => {
   await card.hover();
   await page.waitForTimeout(500);
   await shot('card-hover');
-  await card.locator('button.quick-add__button').first().click({ force: mobile });
+  const qa = card.locator('button.quick-add__button').first();
+  if (mobile) await qa.tap(); else await qa.click();
   const modal = page.locator('dialog[open], .quick-add-modal[open], quick-add-dialog dialog[open]').first();
   await modal.waitFor({ state: 'visible', timeout: 8000 });
   await page.waitForTimeout(800);
@@ -146,9 +155,15 @@ await step('sizeguide', async () => {
 });
 
 await step('sticky', async () => {
+  if (!mobile) return 'skipped on desktop, the bar is mobile only';
   await go('/products/linen-camp-shirt');
-  await scrollTo(page, '.kn-spec', 200);
-  await page.waitForTimeout(1200);
+  for (let i = 0; i < 40; i++) {
+    const bottom = await page.locator('.buy-buttons-block').first().evaluate((el) => el.getBoundingClientRect().bottom);
+    if (bottom < -120) break;
+    await page.mouse.wheel(0, 200);
+    await page.waitForTimeout(150);
+  }
+  await page.waitForTimeout(900);
   const bar = page.locator('.sticky-add-to-cart__bar');
   const vis = await bar.evaluate((el) => { const r = el.getBoundingClientRect(); const cs = getComputedStyle(el); return cs.visibility !== 'hidden' && cs.opacity !== '0' && r.bottom <= innerHeight + 1 && r.top < innerHeight; }).catch(() => false);
   await shot('sticky');
@@ -214,15 +229,15 @@ await step('recent', async () => {
 
 await step('newsletter', async () => {
   await go('/');
-  await scrollTo(page, '#KainNewsletter', -300);
+  await scrollTo(page, '#KainNewsletter', -200);
+  await page.waitForTimeout(600);
   await page.locator('#KainNewsletterEmail').fill(`kain.news.${Date.now()}@example.com`);
   await page.locator('#KainNewsletter button[type="submit"]').click();
-  await page.waitForLoadState('load');
-  await page.waitForTimeout(1500);
+  await page.waitForTimeout(10000);
   const ok = await page.locator('.kn-news__ok').count();
   const challenge = /challenge|captcha/i.test(page.url());
   await shot('newsletter');
-  if (!ok) throw new Error(challenge ? 'hCaptcha challenge page shown' : 'no success message');
+  if (!ok) throw new Error((challenge ? 'hCaptcha challenge page shown' : 'no success message') + ' at ' + page.url() + ' iframes=' + (await page.locator('iframe[src*=hcaptcha]').count()));
   return 'signup posts the customer form and shows the success message';
 });
 

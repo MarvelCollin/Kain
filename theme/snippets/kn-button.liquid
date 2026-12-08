@@ -12,7 +12,8 @@
   {% if url != blank %}href="{{ url }}"{% else %}type="{{ type | default: 'button' }}"{% endif %}
   {{ attrs }}
 >
-  <span class="kn-btn__label" aria-label="{{ label | strip | escape }}">
+  <span class="kn-btn__label">
+    <span class="visually-hidden">{{ label | strip | escape }}</span>
     <span class="kn-roll" aria-hidden="true">
       {%- for c in chars -%}
         {%- if c == ' ' -%}
