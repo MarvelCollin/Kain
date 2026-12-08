@@ -31,6 +31,7 @@
   style="{% render 'spacing-padding', settings: section.settings %}"
 >
   <h2 class="visually-hidden">{{ 'accessibility.slideshow' | t }}</h2>
+  <script src="{{ 'layered-slideshow.js' | asset_url }}" type="module"></script>
   <layered-slideshow-component style="--layered-panel-height-mobile: {{ layered_panel_height_mobile }}; --layered-min-height-desktop: {{ layered_min_height_desktop }}">
     <div
       class="layered-slideshow__container"
