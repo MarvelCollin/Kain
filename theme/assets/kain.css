@@ -1311,3 +1311,122 @@ html.kn-js .kn-reveal.is-in {
     transform: none;
   }
 }
+
+.text-block > p:first-child:has(+ h1, + h2, + h3, + h4),
+.footer .text-block > p:first-child:has(+ p) {
+  font-family: var(--kn-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin: 0 0 10px;
+  opacity: 0.8;
+}
+
+.card-gallery,
+.product-media-container,
+.product-media,
+.collection-card__image,
+.resource-card__media {
+  background-color: var(--kn-sand);
+}
+
+.header-logo {
+  --font-weight: 400;
+  font-weight: 400;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-size: 15px;
+  padding-left: 0.34em;
+}
+
+#header-component[data-sticky-state='active'] {
+  --color-background-top-row: rgb(245 242 235 / 0.86);
+}
+
+#header-component[data-sticky-state='active'] .header__row {
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
+  backdrop-filter: blur(12px) saturate(140%);
+}
+
+.menu-list__link,
+.header__row--bottom .menu-list__link-title {
+  letter-spacing: 0.01em;
+}
+
+.kn-hl__link {
+  gap: 0;
+}
+
+.kn-hl__link.is-active .kn-hl__arrow {
+  width: 22px;
+  margin-right: 12px;
+}
+
+.kn-hl__count {
+  font-size: 12px;
+  margin-left: 8px;
+}
+
+@media screen and (min-width: 990px) {
+  .kn-stack__card {
+    top: var(--header-height, 0px);
+    height: calc(100svh - var(--header-height, 0px));
+    min-height: 0;
+  }
+}
+
+@media (hover: hover) and (min-width: 750px) {
+  product-card button.quick-add__button {
+    inset-inline: 10px;
+    inset-block-end: 10px;
+    width: auto;
+    max-inline-size: none;
+    height: 44px;
+    border: 0;
+    border-radius: 2px;
+    justify-content: center;
+    gap: 8px;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--kn-ink);
+    background: rgb(245 242 235 / 0.94);
+    opacity: 1;
+    scale: 1;
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 0.35s var(--kn-ease), background-color 0.2s;
+  }
+
+  product-card button.quick-add__button:hover {
+    scale: 1;
+    background: var(--kn-paper);
+  }
+
+  product-card button.quick-add__button > .add-to-cart-icon {
+    width: 18px;
+  }
+
+  product-card:is(:hover, :focus-within) button.quick-add__button {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.footer,
+.footer-utilities {
+  color: var(--kn-paper);
+}
+
+.footer a,
+.footer-utilities a {
+  color: inherit;
+}
+
+.footer .jumbo-text {
+  opacity: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  product-card button.quick-add__button {
+    transition: none;
+  }
+}

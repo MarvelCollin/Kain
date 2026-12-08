@@ -56,6 +56,10 @@
       {%- for product_option in product_resource.options_with_values -%}
         {%- liquid
           assign swatch_count = product_option.values | map: 'swatch' | compact | size
+          assign kn_option_name = product_option.name | downcase
+          if swatch_count == 0 and kn_option_name == 'color' or swatch_count == 0 and kn_option_name == 'colour'
+            assign swatch_count = product_option.values.size
+          endif
           assign variant_style = block_settings.variant_style
 
           if swatch_count > 0 and block_settings.show_swatches
@@ -146,7 +150,8 @@
                   {% render 'swatch',
                     swatch: product_option_value.swatch,
                     variant_image: featured_media,
-                    mode: 'unscaled'
+                    mode: 'unscaled',
+                    fallback: product_option_value.name
                   %}
                 {% else %}
                   {% if product_option_value.available == true %}

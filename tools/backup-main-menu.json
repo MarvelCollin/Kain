@@ -1,0 +1,111 @@
+{
+  "data": {
+    "menus": {
+      "nodes": [
+        {
+          "id": "gid://shopify/Menu/302216904776",
+          "handle": "main-menu",
+          "title": "Main menu",
+          "items": [
+            {
+              "title": "Shop",
+              "type": "CATALOG",
+              "url": "/collections/all",
+              "resourceId": null,
+              "items": [
+                {
+                  "title": "Tops",
+                  "type": "COLLECTION",
+                  "url": "/collections/tops",
+                  "resourceId": "gid://shopify/Collection/692643299400"
+                },
+                {
+                  "title": "Bottoms",
+                  "type": "COLLECTION",
+                  "url": "/collections/bottoms",
+                  "resourceId": "gid://shopify/Collection/692643364936"
+                },
+                {
+                  "title": "Outerwear",
+                  "type": "COLLECTION",
+                  "url": "/collections/outerwear",
+                  "resourceId": "gid://shopify/Collection/692643627080"
+                },
+                {
+                  "title": "New in",
+                  "type": "COLLECTION",
+                  "url": "/collections/new-in",
+                  "resourceId": "gid://shopify/Collection/693042511944"
+                },
+                {
+                  "title": "Shop all",
+                  "type": "CATALOG",
+                  "url": "/collections/all",
+                  "resourceId": null
+                }
+              ]
+            },
+            {
+              "title": "Linen",
+              "type": "COLLECTION",
+              "url": "/collections/linen",
+              "resourceId": "gid://shopify/Collection/692643659848",
+              "items": []
+            },
+            {
+              "title": "Denim",
+              "type": "COLLECTION",
+              "url": "/collections/denim",
+              "resourceId": "gid://shopify/Collection/692643692616",
+              "items": []
+            },
+            {
+              "title": "Basics",
+              "type": "COLLECTION",
+              "url": "/collections/jersey-and-knits",
+              "resourceId": "gid://shopify/Collection/692643725384",
+              "items": []
+            },
+            {
+              "title": "Our cloth",
+              "type": "PAGE",
+              "url": "/pages/about",
+              "resourceId": "gid://shopify/Page/159115378760",
+              "items": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "extensions": {
+    "search": [
+      {
+        "path": [
+          "menus"
+        ],
+        "query": "handle:main-menu",
+        "parsed": {
+          "field": "handle",
+          "match_all": "main-menu"
+        },
+        "warnings": [
+          {
+            "field": "handle",
+            "message": "Invalid search field for this query.",
+            "code": "invalid_field"
+          }
+        ]
+      }
+    ],
+    "cost": {
+      "requestedQueryCost": 5,
+      "actualQueryCost": 5,
+      "throttleStatus": {
+        "maximumAvailable": 2000,
+        "currentlyAvailable": 1995,
+        "restoreRate": 100
+      }
+    }
+  }
+}

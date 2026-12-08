@@ -4,6 +4,10 @@
   assign block_settings = block.settings
   for product_option in closest.product.options_with_values
     assign swatch_count = product_option.values | map: 'swatch' | compact | size
+          assign kn_option_name = product_option.name | downcase
+          if swatch_count == 0 and kn_option_name == 'color' or swatch_count == 0 and kn_option_name == 'colour'
+            assign swatch_count = product_option.values.size
+          endif
 
     if swatch_count > 0
       assign product_has_swatches = true

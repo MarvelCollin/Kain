@@ -3,7 +3,7 @@
     "hero": {
       "type": "kain-hero",
       "settings": {
-        "image": "shopify://shop_images/kain-editorial-linen-walk.jpg",
+        "image": "shopify://shop_images/kain-editorial-coast-dunes.jpg",
         "height": "full",
         "overlay": 20,
         "kicker": "// Season 04 · Linen and indigo",
@@ -70,7 +70,7 @@
             "heading": {
               "type": "_product-list-text",
               "settings": {
-                "text": "<p>// 01 New in</p><h3>New this season</h3>",
+                "text": "<p>// 01 The season</p><h3>New this season</h3>",
                 "width": "fit-content",
                 "alignment": "left",
                 "type_preset": "h3",
@@ -83,7 +83,7 @@
             "button": {
               "type": "_product-list-button",
               "settings": {
-                "label": "Shop all new in",
+                "label": "Shop everything",
                 "style_class": "link",
                 "width": "fit-content",
                 "width_mobile": "fit-content"
@@ -167,7 +167,7 @@
         }
       },
       "settings": {
-        "collection": "new-in",
+        "collection": "all",
         "layout_type": "carousel",
         "carousel_on_mobile": true,
         "max_products": 8,
@@ -178,7 +178,7 @@
         "rows_gap": 40,
         "icons_style": "arrow",
         "icons_shape": "square",
-        "section_width": "full-width",
+        "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
@@ -431,7 +431,7 @@
         "rows_gap": 40,
         "icons_style": "arrow",
         "icons_shape": "square",
-        "section_width": "full-width",
+        "section_width": "page-width",
         "horizontal_alignment": "flex-start",
         "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
@@ -492,7 +492,7 @@
     "quote": {
       "type": "kain-quote",
       "settings": {
-        "image": "shopify://shop_images/kain-editorial-coast-dunes.jpg",
+        "image": "shopify://shop_images/kain-editorial-dry-grass.jpg",
         "overlay": 35,
         "quote": "We would rather make one shirt you wear for ten summers than ten you forget by autumn.",
         "cite": "// The Kain workroom"

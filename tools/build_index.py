@@ -30,7 +30,7 @@ def product_list(title, kicker, collection, button, layout='carousel', maxp=8):
       },
       "settings": {"collection": collection, "layout_type": layout, "carousel_on_mobile": True, "max_products": maxp, "columns": 4,
                    "mobile_columns": "2", "mobile_card_size": "60cqw", "columns_gap": 30, "rows_gap": 40, "icons_style": "arrow", "icons_shape": "square",
-                   "section_width": "full-width", "horizontal_alignment": "flex-start", "gap": 24,
+                   "section_width": "page-width", "horizontal_alignment": "flex-start", "gap": 24,
                    "background_color": "{{ settings.color_palette.background }}", "padding-block-start": 90, "padding-block-end": 90}
     }
 
@@ -47,7 +47,7 @@ def add(key, sec):
     sections[key] = sec; order.append(key)
 
 add("hero", {"type": "kain-hero", "settings": {
-    "image": IMG("linen-walk"), "height": "full", "overlay": 20,
+    "image": IMG("coast-dunes"), "height": "full", "overlay": 20,
     "kicker": "// Season 04 · Linen and indigo",
     "heading": "Cloth for long, warm days",
     "text": "Linen, denim and plain good basics, cut in small runs and made to be worn hard.",
@@ -59,7 +59,7 @@ b, o = blocks("tile", [
 ])
 add("tiles", {"type": "kain-split-tiles", "blocks": b, "block_order": o, "settings": {}})
 
-add("new_in", product_list("New this season", "// 01 New in", "new-in", "Shop all new in"))
+add("new_in", product_list("New this season", "// 01 The season", "all", "Shop everything"))
 
 b, o = blocks("fact", [
   {"title": "Woven slowly", "text": "Our linen runs on narrow looms at a third of modern speed, so the yarn keeps its slub and the cloth keeps its weight."},
@@ -98,7 +98,7 @@ b, o = blocks("card", [
 ])
 add("stack", {"type": "kain-stacked-cards", "blocks": b, "block_order": o, "settings": {}})
 
-add("quote", {"type": "kain-quote", "settings": {"image": IMG("coast-dunes"), "overlay": 35,
+add("quote", {"type": "kain-quote", "settings": {"image": IMG("dry-grass"), "overlay": 35,
     "quote": "We would rather make one shirt you wear for ten summers than ten you forget by autumn.", "cite": "// The Kain workroom"}})
 
 add("recent", {"type": "kain-recently-viewed", "settings": {"heading": "Recently viewed", "kicker": "// Pick up where you left off"}})

@@ -23,6 +23,13 @@
     assign swatch_value = 'url(' | append: swatch_image_url | append: ')'
   elsif swatch.color
     assign swatch_value = 'rgb(' | append: swatch.color.rgb | append: ')'
+  elsif fallback != blank
+    capture kn_hex
+      render 'kn-color-hex', name: fallback
+    endcapture
+    if kn_hex != blank
+      assign swatch_value = kn_hex
+    endif
   endif
 
   case mode
