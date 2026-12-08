@@ -5,7 +5,7 @@ export const THEME = '191331303496';
 export const OUT = new URL('./out/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 
 export async function launch() {
-  return chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-quic'] });
+  return chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-quic', '--disable-blink-features=AutomationControlled'] });
 }
 
 export async function context(browser, { width = 1440, height = 900, mobile = false, reducedMotion = 'no-preference' } = {}) {
@@ -17,17 +17,51 @@ export async function context(browser, { width = 1440, height = 900, mobile = fa
     reducedMotion,
     userAgent: mobile
       ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
-      : undefined,
+      : `Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/${browser.version().split('.')[0]}.0.0.0 Safari/537.36`,
   });
   const page = await ctx.newPage();
-  await page.goto(`${BASE}/password`, { waitUntil: 'domcontentloaded' });
-  const pw = page.locator('input[type="password"]');
-  if (await pw.count()) {
-    await pw.first().fill(process.env.KAIN_STORE_PASSWORD || '');
-    await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }), pw.first().press('Enter')]);
-  }
-  await page.goto(`${BASE}/?preview_theme_id=${THEME}&pb=0`, { waitUntil: 'domcontentloaded' });
+  await login(page);
   return { ctx, page };
+}
+
+export async function login(page) {
+  const goto = page.goto.bind(page);
+  page.goto = async (url, options) => {
+    const response = await goto(url, options).catch(async (error) => {
+      if (!/interrupted by another navigation/.test(error.message)) throw error;
+      await page.waitForLoadState('domcontentloaded');
+      return null;
+    });
+    await clearChallenge(page);
+    return response;
+  };
+  for (let attempt = 0; attempt < 4; attempt++) {
+    await page.goto(`${BASE}/password`, { waitUntil: 'domcontentloaded' });
+    const pw = page.locator('input[type="password"]');
+    if (await pw.count()) {
+      await pw.first().fill(process.env.KAIN_STORE_PASSWORD || '');
+      await Promise.all([page.waitForNavigation({ waitUntil: 'domcontentloaded' }).catch(() => {}), pw.first().press('Enter')]);
+      await clearChallenge(page);
+    }
+    await page.goto(`${BASE}/?preview_theme_id=${THEME}&pb=0`, { waitUntil: 'load' });
+    const themeId = await page.evaluate(() => window.Shopify && Shopify.theme && Shopify.theme.id).catch(() => null);
+    if (String(themeId) === THEME && !page.url().includes('/password')) return;
+    await page.waitForTimeout(3000);
+  }
+  throw new Error('could not open the preview theme behind the storefront password');
+}
+
+export async function clearChallenge(page, timeout = 30000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const title = await page.title().catch(() => '');
+    if (!/just a moment|verifying your connection/i.test(title)) {
+      if (Date.now() - start > 500) await page.waitForLoadState('load').catch(() => {});
+      return;
+    }
+    await page.waitForTimeout(1000);
+  }
+  throw new Error('storefront challenge did not clear');
 }
 
 export async function scrollWrapper(page, y) {
