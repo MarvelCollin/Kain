@@ -22,7 +22,7 @@
   assign og_title = page_title | default: shop.name
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
-  assign og_description = page_description | default: shop.description | default: shop.name
+  assign og_description = page_description | default: shop.description | default: shop.metafields.global.description_tag.value | default: shop.name
 
   if request.page_type == 'product'
     assign og_type = 'product'
@@ -115,7 +115,7 @@
   href="{{ canonical_url }}"
 >
 
-{%- assign meta_description = page_description | default: shop.description -%}
+{%- assign meta_description = page_description | default: shop.description | default: shop.metafields.global.description_tag.value | default: shop.metafields.global.description_tag -%}
 {% if meta_description != blank %}
   <meta
     name="description"
