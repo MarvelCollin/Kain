@@ -120,24 +120,6 @@ document.addEventListener('click', (event) => {
   if (add) addUpsell(add);
 });
 
-document.addEventListener(
-  'click',
-  (event) => {
-    const card = event.target.closest?.('product-card');
-    if (!card || event.target.closest('button, input, label, select')) return;
-    const button = card.querySelector('button.quick-add__button');
-    if (!button || !button.checkVisibility()) return;
-    const box = button.getBoundingClientRect();
-    const inside =
-      event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-    if (!inside) return;
-    event.preventDefault();
-    event.stopImmediatePropagation();
-    button.click();
-  },
-  true
-);
-
 document.addEventListener('keydown', (event) => {
   const tab = event.target.closest?.('.kn-tabs [role="tab"]');
   if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;

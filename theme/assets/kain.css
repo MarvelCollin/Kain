@@ -1417,7 +1417,9 @@ html.kn-js .kn-reveal.is-in {
     translate: 0 0;
   }
 
-  product-card button.quick-add__button:is(:hover, :active) {
+  product-card button.quick-add__button:is(:hover, :active, :focus-visible, [data-added='true']) {
+    width: auto;
+    padding-inline-end: 0;
     scale: 1;
   }
 

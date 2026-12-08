@@ -1,1 +1,1 @@
-{"name":"kain-e2e","private":true,"type":"module","dependencies":{"playwright-core":"^1.65.2"}}
+{"name":"kain-e2e","private":true,"type":"module","dependencies":{"playwright-core":"^1.65.2"},"devDependencies":{"lighthouse":"^12.8.2"}}
