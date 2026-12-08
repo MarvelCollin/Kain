@@ -1,4 +1,5 @@
 import { CartLinesUpdateEvent } from '@shopify/events';
+import { getIntersectionRoot } from '@theme/scroll-container';
 
 const routes = typeof Theme !== 'undefined' ? Theme.routes : { cart_add_url: '/cart/add.js', cart_url: '/cart' };
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -71,7 +72,7 @@ class KnRecentlyViewed extends HTMLElement {
           io.disconnect();
           load();
         }
-      }, { rootMargin: '600px 0px' });
+      }, { root: getIntersectionRoot(), rootMargin: '1200px 0px' });
       io.observe(this.parentElement || this);
     } else {
       load();

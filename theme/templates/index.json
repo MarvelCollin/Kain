@@ -508,13 +508,13 @@
   },
   "order": [
     "hero",
+    "recent",
     "tiles",
     "new_in",
     "feature",
     "highlights",
     "denim_rail",
     "stack",
-    "quote",
-    "recent"
+    "quote"
   ]
 }
