@@ -64,6 +64,7 @@ await step('filter', async () => {
   }
   const panel = page.locator('details:visible', { has: page.locator('summary', { hasText: /^\s*Color/ }) }).first();
   if (!(await panel.evaluate((d) => d.open))) await panel.locator('summary').first().click();
+  await page.waitForTimeout(500);
   await page.locator('label:visible', { hasText: /^\s*Indigo/ }).first().click();
   await page.waitForURL(/filter\.v\.option\.color=Indigo/i, { timeout: 8000 });
   if (mobile) {
@@ -227,18 +228,57 @@ await step('recent', async () => {
   return `recently viewed row shows ${shown} earlier products`;
 });
 
+await step('returning', async () => {
+  await go('/products/linen-overshirt');
+  await go('/products/straight-denim');
+  await go('/');
+  const rail = page.locator('kn-recently-viewed:not([hidden])');
+  await rail.waitFor({ state: 'attached', timeout: 5000 });
+  const top = await rail.evaluate((el) => {
+    const w = document.querySelector('.page-wrapper');
+    const sc = w && getComputedStyle(w).overflowY === 'auto' ? w : document.scrollingElement;
+    return Math.round(el.getBoundingClientRect().top + sc.scrollTop);
+  });
+  await scrollTo(page, 'kn-recently-viewed', -80);
+  await page.waitForFunction(() => document.querySelectorAll('kn-recently-viewed .kn-rv__list a.kn-card, kn-recently-viewed .kn-rv__list .kn-card[href]').length > 0, null, { timeout: 8000 }).catch(() => {});
+  const cards = await page.locator('kn-recently-viewed .kn-rv__list .kn-card').allInnerTexts();
+  await shot('returning-home');
+  await page.locator('button.header-actions__action[aria-label="Search"]:visible').first().click();
+  await page.waitForTimeout(1500);
+  const recentInSearch = await page.locator('[ref="recentlyViewedWrapper"]:visible, [ref="recentlyViewedItems[]"]:visible').count();
+  await shot('returning-search');
+  await page.keyboard.press('Escape');
+  if (!cards.length) throw new Error('home rail empty');
+  const vh = page.viewportSize().height;
+  return `home rail starts ${top}px down (${(top / vh).toFixed(1)} screens) with ${cards.length} items (${cards.map((t) => t.split(/\n/)[0]).join(', ')}), search opens with ${recentInSearch} recently viewed entries`;
+});
+
 await step('newsletter', async () => {
   await go('/');
-  await scrollTo(page, '#KainNewsletter', -200);
+  await scrollTo(page, '#KainNewsletter', -300);
   await page.waitForTimeout(600);
-  await page.locator('#KainNewsletterEmail').fill(`kain.news.${Date.now()}@example.com`);
+  const email = page.locator('#KainNewsletterEmail');
+  await email.fill('not-an-email');
   await page.locator('#KainNewsletter button[type="submit"]').click();
-  await page.waitForTimeout(10000);
+  await page.waitForTimeout(500);
+  const error = page.locator('#KainNewsletterError');
+  const errorText = (await error.isVisible()) ? (await error.innerText()).trim() : '';
+  const invalid = await email.getAttribute('aria-invalid');
+  if (!errorText || invalid !== 'true' || page.url().includes('/contact')) throw new Error(`invalid email not caught: "${errorText}" aria-invalid=${invalid}`);
+  await email.fill(`kain.news.${Date.now()}@example.com`);
+  await page.waitForTimeout(200);
+  const cleared = await error.isHidden();
+  const posted = page.waitForRequest((r) => r.method() === 'POST' && /\/contact/.test(r.url()), { timeout: 12000 }).then(() => 'posted').catch(() => null);
+  const captcha = page.waitForRequest((r) => /hcaptcha\.com\/(getcaptcha|checksiteconfig)/.test(r.url()), { timeout: 12000 }).then(() => 'captcha').catch(() => null);
+  await page.locator('#KainNewsletter button[type="submit"]').click();
+  const busy = await page.locator('#KainNewsletter button[type="submit"]').getAttribute('aria-busy');
+  const first = await Promise.race([posted, captcha]);
+  await page.waitForTimeout(4000);
   const ok = await page.locator('.kn-news__ok').count();
-  const challenge = /challenge|captcha/i.test(page.url());
   await shot('newsletter');
-  if (!ok) throw new Error((challenge ? 'hCaptcha challenge page shown' : 'no success message') + ' at ' + page.url() + ' iframes=' + (await page.locator('iframe[src*=hcaptcha]').count()));
-  return 'signup posts the customer form and shows the success message';
+  if (ok) return `invalid email shows "${errorText}", valid email posts the customer form and shows the success message`;
+  if (first === 'captcha') return `invalid email shows "${errorText}" (cleared on fix: ${cleared}), valid email sets aria-busy=${busy} and hands the submit to Shopify hCaptcha, which asks this headless browser for a visual challenge, so the POST was not completed`;
+  throw new Error(`valid email neither posted nor reached hCaptcha (busy=${busy})`);
 });
 
 console.log(results.join('\n'));
