@@ -789,6 +789,7 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
 }
 
 .kn-rv {
+  display: block;
   padding: var(--kn-section) var(--kn-margin) calc(var(--kn-section) * 0.6);
 }
 
@@ -806,6 +807,10 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
 }
 
 .kn-rv__list > li { scroll-snap-align: start; }
+
+.kn-rv[hidden] {
+  display: none;
+}
 
 @media screen and (min-width: 990px) {
   .kn-rv__list {
@@ -1391,10 +1396,11 @@ html.kn-js .kn-reveal.is-in {
     letter-spacing: 0.02em;
     color: var(--kn-ink);
     background: rgb(245 242 235 / 0.94);
-    opacity: 1;
+    opacity: 0;
     scale: 1;
-    clip-path: inset(100% 0 0 0);
-    transition: clip-path 0.35s var(--kn-ease), background-color 0.2s;
+    translate: 0 8px;
+    backdrop-filter: none;
+    transition: opacity 0.3s var(--kn-ease), translate 0.35s var(--kn-ease), background-color 0.2s;
   }
 
   product-card button.quick-add__button:hover {
@@ -1407,7 +1413,16 @@ html.kn-js .kn-reveal.is-in {
   }
 
   product-card:is(:hover, :focus-within) button.quick-add__button {
-    clip-path: inset(0 0 0 0);
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  product-card button.quick-add__button:is(:hover, :active) {
+    scale: 1;
+  }
+
+  product-card button.quick-add__button:hover::before {
+    content: none;
   }
 }
 

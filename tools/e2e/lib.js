@@ -5,7 +5,7 @@ export const THEME = '191331303496';
 export const OUT = new URL('./out/', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1');
 
 export async function launch() {
-  return chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+  return chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true, args: ['--disable-quic'] });
 }
 
 export async function context(browser, { width = 1440, height = 900, mobile = false, reducedMotion = 'no-preference' } = {}) {
