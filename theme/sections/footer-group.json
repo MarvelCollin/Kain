@@ -168,7 +168,9 @@
         "usp_3",
         "usp_4"
       ],
-      "settings": {}
+      "settings": {
+        "kicker": "// Letters from the workroom"
+      }
     }
   },
   "order": [

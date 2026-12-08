@@ -787,8 +787,61 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
   color: var(--kn-muted);
 }
 
-.kn-news__error { color: #8a2b16; }
-.kn-news__ok { font-size: 15px; color: var(--kn-ink); }
+.kn-news__error {
+  color: #8a2b16;
+  font-size: 13px;
+}
+
+.kn-news__error[hidden] {
+  display: none;
+}
+
+.kn-field:has(.kn-field__input[aria-invalid='true']) {
+  border-color: #8a2b16;
+}
+
+.kn-field .kn-btn[aria-busy='true'] {
+  cursor: progress;
+  opacity: 0.72;
+}
+
+.kn-news__ok {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 16px 18px;
+  border: 1px solid var(--kn-ink);
+  border-radius: 2px;
+  background: var(--kn-paper);
+  color: var(--kn-ink);
+  font-size: 15px;
+}
+
+.kn-news__ok-text {
+  margin: 0;
+}
+
+.kn-news__tick {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--kn-indigo);
+  position: relative;
+}
+
+.kn-news__tick::after {
+  content: '';
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  width: 6px;
+  height: 10px;
+  border: solid var(--kn-paper);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
 
 .kn-rail__head {
   display: flex;

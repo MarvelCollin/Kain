@@ -181,6 +181,64 @@ async function addUpsell(button) {
   }
 }
 
+function bindNewsletter(form) {
+  const input = form.querySelector('input[type="email"]');
+  const error = form.querySelector('.kn-news__error');
+  const fine = form.querySelector('[data-kn-news-fine]');
+  const button = form.querySelector('button[type="submit"]');
+  if (!input || !error || !button || form.dataset.knBound) return;
+  form.dataset.knBound = 'true';
+  const section = form.closest('.kn-news');
+  const fineText = fine ? fine.textContent : '';
+  let resetTimer = 0;
+
+  const setError = (message) => {
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  };
+
+  const setBusy = (busy) => {
+    clearTimeout(resetTimer);
+    if (busy) button.setAttribute('aria-busy', 'true');
+    else button.removeAttribute('aria-busy');
+    if (fine) fine.textContent = busy ? section?.dataset.sending || fineText : fineText;
+    if (busy) resetTimer = setTimeout(() => setBusy(false), 12000);
+  };
+
+  form.addEventListener(
+    'submit',
+    (event) => {
+      input.value = input.value.trim();
+      if (!input.checkValidity()) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        setError(section?.dataset.invalid || input.validationMessage);
+        input.focus();
+        return;
+      }
+      if (button.getAttribute('aria-busy') === 'true') {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+        return;
+      }
+      setError('');
+      setBusy(true);
+    },
+    { capture: true }
+  );
+
+  input.addEventListener('input', () => {
+    if (!error.hidden && input.checkValidity()) setError('');
+  });
+
+  window.addEventListener('pageshow', () => setBusy(false));
+}
+
+document.querySelectorAll('form[data-kn-news]').forEach(bindNewsletter);
+document.addEventListener('shopify:section:load', (event) => event.target.querySelectorAll('form[data-kn-news]').forEach(bindNewsletter));
+
 customElements.define('kn-highlights', KnHighlights);
 customElements.define('kn-recently-viewed', KnRecentlyViewed);
 
