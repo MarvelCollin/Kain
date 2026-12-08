@@ -25,9 +25,17 @@
     assign is_short = true
   endif
   assign dialog_id = 'KainSizeGuide-' | append: block.id
+  assign generous = false
+  if fit == 'relaxed' or fit == 'boxy' or fit == 'wide'
+    assign generous = true
+  endif
 -%}
 {%- if size_option -%}
   <div class="kn-sg" {{ block.shopify_attributes }}>
+    <p class="kn-sg__hint">
+      {{ fit | capitalize }} fit.
+      {% if generous %}Between sizes, take the smaller.{% else %}Between sizes, take the larger.{% endif %}
+    </p>
     <button type="button" class="kn-sg__open" data-kn-open="{{ dialog_id }}" data-kn-tab="0">
       {{ block.settings.size_label }}
     </button>
@@ -126,7 +134,7 @@
               </tbody>
             </table>
           </div>
-          <p class="kn-sg__note">Between sizes? {% if fit == 'relaxed' or fit == 'boxy' or fit == 'wide' %}This one is generous, so take the smaller.{% else %}Take the larger and let it wear in.{% endif %}</p>
+          <p class="kn-sg__note">Between sizes? {% if generous %}This one is generous, so take the smaller.{% else %}Take the larger and let it wear in.{% endif %}</p>
         </section>
 
         <section class="kn-tabs__panel" role="tabpanel" id="{{ dialog_id }}-p1" aria-labelledby="{{ dialog_id }}-t1" hidden>

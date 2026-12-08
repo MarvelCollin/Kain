@@ -125,6 +125,19 @@ document.addEventListener('click', (event) => {
   if (add) addUpsell(add);
 });
 
+document.addEventListener(
+  'keydown',
+  (event) => {
+    if (event.key !== 'Escape' || event.isComposing) return;
+    const drawer = document.querySelector('dialog.kn-drawer[open]');
+    if (!drawer) return;
+    event.preventDefault();
+    event.stopPropagation();
+    drawer.close();
+  },
+  { capture: true }
+);
+
 document.addEventListener('keydown', (event) => {
   const tab = event.target.closest?.('.kn-tabs [role="tab"]');
   if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
