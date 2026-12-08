@@ -13,9 +13,9 @@ const rows = [];
 for (const [name, path] of Object.entries(pages)) {
   for (const form of ['mobile', 'desktop']) {
     const out = `${OUT}lh-${name}-${form}.json`;
-    const args = ['lighthouse', `${BASE}${path}${path.includes('?') ? '&' : '?'}preview_theme_id=${THEME}&pb=0`, '--quiet', '--output=json', `--output-path=${out}`, `--extra-headers=${headersFile}`, '--chrome-flags=--headless=new --disable-quic', '--only-categories=performance,accessibility,best-practices,seo'];
+    const args = ['node_modules/lighthouse/cli/index.js', `${BASE}${path}${path.includes('?') ? '&' : '?'}preview_theme_id=${THEME}&pb=0`, '--quiet', '--output=json', `--output-path=${out}`, `--extra-headers=${headersFile}`, '--chrome-flags=--headless=new --disable-quic', '--only-categories=performance,accessibility,best-practices,seo'];
     if (form === 'desktop') args.push('--preset=desktop');
-    try { execFileSync('npx', args, { stdio: 'ignore', shell: true, env: { ...process.env, CHROME_PATH: 'C:/Program Files/Google/Chrome/Application/chrome.exe' } }); } catch (e) {}
+    try { execFileSync(process.execPath, args, { stdio: 'ignore', env: { ...process.env, CHROME_PATH: 'C:/Program Files/Google/Chrome/Application/chrome.exe' } }); } catch (e) {}
     try {
       const r = JSON.parse(fs.readFileSync(out, 'utf8'));
       const s = (k) => Math.round(r.categories[k].score * 100);
