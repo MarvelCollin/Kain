@@ -79,6 +79,7 @@
           {% endfor %}
         {% endcapture %}
 
+        <h2 class="visually-hidden">{{ collection.title | escape }}</h2>
         {% render 'product-grid',
           section: section,
           children: children,

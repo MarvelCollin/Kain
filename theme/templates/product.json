@@ -369,7 +369,7 @@
           "type": "text",
           "name": "t:names.header",
           "settings": {
-            "text": "<p>// You may also like</p><h3>Worn with it</h3>",
+            "text": "<p>// You may also like</p><h2>Worn with it</h2>",
             "width": "fit-content",
             "max_width": "normal",
             "alignment": "left",

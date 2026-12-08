@@ -13,6 +13,7 @@
   @param {boolean} [disable_animation_on_desktop] - Disables animation on desktop (for horizontal filters)
   @param {boolean} [close_with_escape] - Enables closing with escape key
   @param {string} [data_filter_param_name] - Filter param name for facet identification
+  @param {boolean} [list_item]
 
   @example
   {% capture accordion_content %}
@@ -30,6 +31,9 @@
 {% render 'summary-icon-styles' %}
 
 <accordion-custom
+  {% if list_item %}
+    role="listitem"
+  {% endif %}
   {% if class %}
     class="{{ class }}"
   {% endif %}
