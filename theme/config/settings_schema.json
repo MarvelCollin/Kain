@@ -2145,6 +2145,26 @@
       },
       {
         "type": "header",
+        "content": "Empty cart"
+      },
+      {
+        "type": "collection",
+        "id": "kn_empty_collection_1",
+        "label": "First suggested collection"
+      },
+      {
+        "type": "collection",
+        "id": "kn_empty_collection_2",
+        "label": "Second suggested collection"
+      },
+      {
+        "type": "text",
+        "id": "kn_empty_text",
+        "label": "Empty cart text",
+        "default": "Most people start with a linen shirt. Free shipping begins at [threshold]."
+      },
+      {
+        "type": "header",
         "content": "Motion"
       },
       {

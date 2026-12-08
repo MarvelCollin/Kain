@@ -1,0 +1,24 @@
+{%- liquid
+  assign first = settings.kn_empty_collection_1 | default: collections['linen']
+  assign second = settings.kn_empty_collection_2 | default: collections['denim']
+  assign threshold = settings.kn_free_shipping_threshold | times: 100 | money_without_trailing_zeros
+  assign text = settings.kn_empty_text | replace: '[threshold]', threshold
+-%}
+<div class="kn-empty">
+  <p class="kn-kicker">// Nothing in the bag yet</p>
+  {%- if text != blank -%}<p class="kn-empty__text">{{ text }}</p>{%- endif -%}
+  <div class="kn-empty__links">
+    {%- if first != blank -%}
+      {% render 'kn-button', label: first.title, url: first.url, tone: 'dark' %}
+    {%- endif -%}
+    {%- if second != blank -%}
+      {% render 'kn-button', label: second.title, url: second.url, tone: 'outline' %}
+    {%- endif -%}
+    {%- if first == blank and second == blank -%}
+      {% render 'kn-button', label: 'Shop everything', url: routes.all_products_collection_url, tone: 'dark' %}
+    {%- endif -%}
+  </div>
+  {%- if shop.customer_accounts_enabled and customer == null -%}
+    <p class="kn-empty__login">{{ 'actions.log_in_html' | t: link: routes.account_login_url }}</p>
+  {%- endif -%}
+</div>

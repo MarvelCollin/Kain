@@ -1589,3 +1589,52 @@ product-recommendations[data-recommendations-performed='false'] {
     min-height: calc(40vw + 144px);
   }
 }
+
+.kn-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  max-width: 420px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.kn-empty__links {
+  justify-content: center;
+}
+
+.kn-empty__text,
+.kn-empty__login {
+  margin: 0;
+  color: var(--kn-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.kn-empty__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+.kn-empty__login a {
+  color: var(--kn-ink);
+}
+
+.kn-search-note {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 0;
+}
+
+.kn-search-note__text {
+  margin: 0;
+  max-width: 52ch;
+  color: var(--kn-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}

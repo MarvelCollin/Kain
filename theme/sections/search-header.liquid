@@ -24,11 +24,21 @@
     {% endif %}
 
     {% capture heading_text %}
-      <h3>{{ heading_text }}</h3>
+      <h1 class="h3">{{ heading_text }}</h1>
     {% endcapture %}
 
     {% content_for 'block', id: 'heading', type: '_heading', text: heading_text %}
     {% content_for 'block', id: 'search', type: '_search-input' %}
+    {%- if search.performed -%}
+      {%- if search.results_count == 0 -%}
+        <div class="kn-search-note" role="status">
+          <p class="kn-kicker">// No match</p>
+          <p class="kn-search-note__text">Nothing matched &ldquo;{{ search.terms | escape }}&rdquo;. Try a cloth like linen or denim, a colour like indigo, or a piece like shirt.</p>
+        </div>
+      {%- else -%}
+        <p class="kn-kicker kn-search-note" role="status">// {{ search.results_count }} {% if search.results_count == 1 %}result{% else %}results{% endif %} for &ldquo;{{ search.terms | escape }}&rdquo;</p>
+      {%- endif -%}
+    {%- endif -%}
   </div>
 </div>
 
