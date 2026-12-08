@@ -45,6 +45,9 @@ class KnRecentlyViewed extends HTMLElement {
   connectedCallback() {
     const ids = JSON.parse(localStorage.getItem('viewedProducts') || '[]').filter((id) => id && id !== this.dataset.exclude);
     if (!ids.length) return;
+    const slot = this.querySelector('.kn-rv__slot');
+    slot.innerHTML = `<ul class="kn-rv__list" role="list" aria-hidden="true">${'<li><span class="kn-card"><span class="kn-card__media"></span><span class="kn-card__meta">&nbsp;</span></span></li>'.repeat(Math.min(ids.length, 4))}</ul>`;
+    this.hidden = false;
     const url = new URL(this.dataset.searchUrl, location.origin);
     url.searchParams.set('q', ids.map((id) => `id:${id}`).join(' OR '));
     url.searchParams.set('resources[type]', 'product');
@@ -55,9 +58,11 @@ class KnRecentlyViewed extends HTMLElement {
         .then((html) => {
           const doc = new DOMParser().parseFromString(html, 'text/html');
           const list = doc.querySelector('.kn-rv__list');
-          if (!list || !list.children.length) return;
-          this.querySelector('.kn-rv__slot').replaceWith(list);
-          this.hidden = false;
+          if (!list || !list.children.length) {
+            this.hidden = true;
+            return;
+          }
+          slot.replaceWith(list);
         })
         .catch(() => {});
     if ('IntersectionObserver' in window) {

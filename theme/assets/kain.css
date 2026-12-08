@@ -1495,3 +1495,20 @@ html.kn-js .kn-reveal.is-in {
     grid-column: 1 / -1;
   }
 }
+
+product-recommendations[data-recommendations-performed='false'] {
+  display: block;
+  min-height: calc(118vw + 120px);
+}
+
+@media screen and (min-width: 750px) {
+  product-recommendations[data-recommendations-performed='false'] {
+    min-height: calc(48vw + 117px);
+  }
+}
+
+@media screen and (min-width: 990px) {
+  product-recommendations[data-recommendations-performed='false'] {
+    min-height: calc(40vw + 144px);
+  }
+}
