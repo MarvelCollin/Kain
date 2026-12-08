@@ -1,0 +1,40 @@
+<section class="kn-quote kn-tone-light" style="--kn-overlay: {{ section.settings.overlay | divided_by: 100.0 }};">
+  <div class="kn-quote__media" aria-hidden="true">
+    {%- if section.settings.image != blank -%}
+      {{
+        section.settings.image
+        | image_url: width: 3000
+        | image_tag:
+          widths: '640, 1080, 1440, 1920, 2400, 3000',
+          sizes: '100vw',
+          loading: 'lazy',
+          class: 'kn-quote__img',
+          alt: ''
+      }}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'kn-quote__img kn-placeholder' }}
+    {%- endif -%}
+  </div>
+  <figure class="kn-quote__body kn-reveal">
+    <blockquote class="kn-quote__text">{{ section.settings.quote }}</blockquote>
+    {%- if section.settings.cite != blank -%}
+      <figcaption class="kn-kicker">{{ section.settings.cite }}</figcaption>
+    {%- endif -%}
+    <span class="kn-quote__mark" aria-hidden="true">{{ shop.name | split: ' ' | first }}</span>
+  </figure>
+</section>
+
+{% schema %}
+{
+  "name": "Kain quote",
+  "tag": "div",
+  "class": "kn-section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "range", "id": "overlay", "label": "Overlay", "min": 0, "max": 70, "step": 5, "unit": "%", "default": 30 },
+    { "type": "textarea", "id": "quote", "label": "Quote", "default": "We would rather make one shirt you wear for ten summers than ten you forget by autumn." },
+    { "type": "text", "id": "cite", "label": "Attribution", "default": "The Kain workroom" }
+  ],
+  "presets": [{ "name": "Kain quote" }]
+}
+{% endschema %}

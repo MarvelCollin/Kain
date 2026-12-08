@@ -1,0 +1,20 @@
+{%- liquid
+  assign threshold = settings.kn_free_shipping_threshold | times: 100
+  assign remaining = threshold | minus: cart.total_price
+  assign progress = cart.total_price | times: 100 | divided_by: threshold
+  if progress > 100
+    assign progress = 100
+  endif
+-%}
+{%- if threshold > 0 -%}
+  <div class="kn-ship{% if remaining <= 0 %} is-done{% endif %}" style="--kn-progress: {{ progress }}%;">
+    <p class="kn-ship__text" role="status">
+      {%- if remaining > 0 -%}
+        You are <strong>{{ remaining | money }}</strong> away from free shipping
+      {%- else -%}
+        Free shipping unlocked. It ships in two to four days.
+      {%- endif -%}
+    </p>
+    <span class="kn-ship__track" aria-hidden="true"><span class="kn-ship__fill"></span></span>
+  </div>
+{%- endif -%}

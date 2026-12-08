@@ -2117,5 +2117,42 @@
         "default": "equal-width-buttons"
       }
     ]
+  },
+  {
+    "name": "Kain",
+    "settings": [
+      {
+        "type": "header",
+        "content": "Cart drawer"
+      },
+      {
+        "type": "number",
+        "id": "kn_free_shipping_threshold",
+        "label": "Free shipping threshold",
+        "info": "In the store currency. Set 0 to hide the bar.",
+        "default": 150
+      },
+      {
+        "type": "collection",
+        "id": "kn_upsell_collection",
+        "label": "Upsell collection"
+      },
+      {
+        "type": "text",
+        "id": "kn_upsell_heading",
+        "label": "Upsell heading",
+        "default": "// Goes well with"
+      },
+      {
+        "type": "header",
+        "content": "Motion"
+      },
+      {
+        "type": "checkbox",
+        "id": "kn_reveals",
+        "label": "Reveal sections on scroll",
+        "default": true
+      }
+    ]
   }
 ]

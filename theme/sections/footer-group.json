@@ -190,9 +190,50 @@
         "padding-block-start": 20,
         "padding-block-end": 48
       }
+    },
+    "kain_newsletter": {
+      "type": "kain-newsletter",
+      "blocks": {
+        "usp_1": {
+          "type": "usp",
+          "settings": {
+            "title": "Free shipping over $150",
+            "text": "Tracked and carbon offset, two to four days."
+          }
+        },
+        "usp_2": {
+          "type": "usp",
+          "settings": {
+            "title": "30 day returns",
+            "text": "Unworn and unwashed, we refund in full."
+          }
+        },
+        "usp_3": {
+          "type": "usp",
+          "settings": {
+            "title": "Repairs for life",
+            "text": "Send it back worn through and we mend it free."
+          }
+        },
+        "usp_4": {
+          "type": "usp",
+          "settings": {
+            "title": "Small runs",
+            "text": "A few hundred of each style, then we stop."
+          }
+        }
+      },
+      "block_order": [
+        "usp_1",
+        "usp_2",
+        "usp_3",
+        "usp_4"
+      ],
+      "settings": {}
     }
   },
   "order": [
+    "kain_newsletter",
     "footer_m9NzUG",
     "footer_utilities_jLGE8U"
   ]

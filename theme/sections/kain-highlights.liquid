@@ -1,0 +1,75 @@
+<kn-highlights class="kn-hl" data-active="0">
+  <div class="kn-hl__media">
+    {%- for block in section.blocks -%}
+      <figure class="kn-hl__frame{% if forloop.first %} is-active{% endif %}" data-index="{{ forloop.index0 }}">
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 1800
+            | image_tag:
+              widths: '480, 750, 1000, 1400, 1800',
+              sizes: '(min-width: 750px) 50vw, 100vw',
+              loading: 'lazy',
+              class: 'kn-hl__img',
+              alt: block.settings.image.alt
+          }}
+        {%- else -%}
+          {{ 'collection-1' | placeholder_svg_tag: 'kn-hl__img kn-placeholder' }}
+        {%- endif -%}
+        {%- if block.settings.caption != blank -%}
+          <figcaption class="kn-hl__caption kn-kicker">{{ block.settings.caption }}</figcaption>
+        {%- endif -%}
+      </figure>
+    {%- endfor -%}
+  </div>
+  <div class="kn-hl__panel">
+    {%- if section.settings.kicker != blank -%}<p class="kn-kicker kn-reveal">{{ section.settings.kicker }}</p>{%- endif -%}
+    <ul class="kn-hl__list" role="list">
+      {%- for block in section.blocks -%}
+        <li {{ block.shopify_attributes }}>
+          <a
+            class="kn-hl__link{% if forloop.first %} is-active{% endif %}"
+            href="{{ block.settings.collection.url | default: routes.all_products_collection_url }}"
+            data-index="{{ forloop.index0 }}"
+          >
+            <span class="kn-hl__arrow" aria-hidden="true">{% render 'kn-arrow' %}</span>
+            <span class="kn-hl__label">{{ block.settings.label | default: block.settings.collection.title }}</span>
+            {%- if block.settings.collection != blank -%}<sup class="kn-hl__count">{{ block.settings.collection.products_count }}</sup>{%- endif -%}
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if section.settings.text != blank -%}<p class="kn-hl__note kn-reveal">{{ section.settings.text }}</p>{%- endif -%}
+  </div>
+</kn-highlights>
+
+{% schema %}
+{
+  "name": "Kain highlights",
+  "tag": "div",
+  "class": "kn-section",
+  "max_blocks": 7,
+  "settings": [
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Shop by cloth" },
+    { "type": "text", "id": "text", "label": "Note" }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Label", "info": "Leave blank to use the collection title" },
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        { "type": "text", "id": "caption", "label": "Caption" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kain highlights",
+      "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }]
+    }
+  ]
+}
+{% endschema %}

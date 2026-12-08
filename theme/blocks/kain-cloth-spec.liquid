@@ -1,0 +1,74 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign fabric = ''
+  for tag in product_resource.tags
+    if tag contains 'fabric:'
+      assign fabric = tag | remove: 'fabric:' | strip
+    endif
+  endfor
+
+  case fabric
+    when 'linen'
+      assign scores = '3,5,3,1'
+      assign care = 'Wash cool, hang to dry, no need to iron. It softens with every wash.'
+    when 'denim'
+      assign scores = '4,2,5,1'
+      assign care = 'Wash rarely, inside out and cold. Expect it to fade where you move.'
+    when 'knit'
+      assign scores = '3,3,2,4'
+      assign care = 'Hand wash or wool cycle, dry flat. Fold, never hang.'
+    when 'flannel'
+      assign scores = '3,3,3,2'
+      assign care = 'Wash at 30, tumble low. The brushed face gets softer over time.'
+    when 'nylon'
+      assign scores = '2,2,3,1'
+      assign care = 'Wipe clean or wash cold on a gentle cycle. Hang to dry.'
+    when 'twill'
+      assign scores = '3,3,4,2'
+      assign care = 'Wash at 30 inside out, hang to dry, iron warm if you like a crease.'
+    when 'fleece'
+      assign scores = '5,2,3,3'
+      assign care = 'Wash at 30 inside out, dry flat to keep the loops even.'
+    when 'jersey'
+      assign scores = '3,4,2,4'
+      assign care = 'Wash at 30, dry flat. Shrinkage is under two percent.'
+    else
+      assign scores = ''
+  endcase
+  assign score_list = scores | split: ','
+  assign labels = block.settings.labels | split: ','
+-%}
+{%- if scores != blank -%}
+  <div class="kn-spec" {{ block.shopify_attributes }}>
+    <p class="kn-kicker">{{ block.settings.kicker }} {{ fabric | capitalize }}</p>
+    <dl class="kn-spec__rows">
+      {%- for s in score_list -%}
+        {%- assign n = s | plus: 0 -%}
+        <div class="kn-spec__row">
+          <dt>{{ labels[forloop.index0] | strip }}</dt>
+          <dd>
+            <span class="kn-spec__bar" role="img" aria-label="{{ n }} of 5">
+              {%- for i in (1..5) -%}
+                <span class="kn-spec__seg{% if i <= n %} is-on{% endif %}"></span>
+              {%- endfor -%}
+            </span>
+          </dd>
+        </div>
+      {%- endfor -%}
+    </dl>
+    <p class="kn-spec__care"><span class="kn-kicker">Care</span> {{ care }}</p>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kain cloth spec",
+  "tag": null,
+  "settings": [
+    { "type": "paragraph", "content": "Reads the fabric:<name> tag on the product and shows its rating bars and care line." },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "// Cloth:" },
+    { "type": "text", "id": "labels", "label": "Row labels, comma separated", "default": "Weight, Breathability, Structure, Stretch" }
+  ],
+  "presets": [{ "name": "Kain cloth spec" }]
+}
+{% endschema %}

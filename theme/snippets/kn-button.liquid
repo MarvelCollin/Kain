@@ -1,0 +1,27 @@
+{%- liquid
+  assign tone = tone | default: 'dark'
+  assign chars = label | strip | split: ''
+  if url != blank
+    assign tag = 'a'
+  else
+    assign tag = 'button'
+  endif
+-%}
+<{{ tag }}
+  class="kn-btn kn-btn--{{ tone }} {{ class }}"
+  {% if url != blank %}href="{{ url }}"{% else %}type="{{ type | default: 'button' }}"{% endif %}
+  {{ attrs }}
+>
+  <span class="kn-btn__label" aria-label="{{ label | strip | escape }}">
+    <span class="kn-roll" aria-hidden="true">
+      {%- for c in chars -%}
+        {%- if c == ' ' -%}
+          <span class="kn-roll__c kn-roll__sp" style="--i:{{ forloop.index0 }}" data-c="&nbsp;">&nbsp;</span>
+        {%- else -%}
+          <span class="kn-roll__c" style="--i:{{ forloop.index0 }}" data-c="{{ c | escape }}">{{ c | escape }}</span>
+        {%- endif -%}
+      {%- endfor -%}
+    </span>
+  </span>
+  <span class="kn-btn__icon" aria-hidden="true">{% render 'kn-arrow' %}</span>
+</{{ tag }}>

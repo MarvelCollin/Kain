@@ -1,0 +1,32 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign type_handle = product_resource.type | handleize
+  assign type_collection = collections[type_handle]
+  assign fabric = ''
+  for tag in product_resource.tags
+    if tag contains 'fabric:'
+      assign fabric = tag | remove: 'fabric:' | strip
+    endif
+  endfor
+  assign fabric_collection = collections[fabric]
+-%}
+<nav class="kn-crumb kn-kicker" aria-label="Breadcrumb" {{ block.shopify_attributes }}>
+  <a href="{{ routes.all_products_collection_url }}">Shop</a>
+  {%- if product_resource.type != blank -%}
+    <span aria-hidden="true">/</span>
+    {%- if type_collection.id -%}<a href="{{ type_collection.url }}">{{ product_resource.type }}</a>{%- else -%}<span>{{ product_resource.type }}</span>{%- endif -%}
+  {%- endif -%}
+  {%- if fabric != blank and fabric_collection.id -%}
+    <span aria-hidden="true">/</span>
+    <a href="{{ fabric_collection.url }}">{{ fabric | capitalize }}</a>
+  {%- endif -%}
+</nav>
+
+{% schema %}
+{
+  "name": "Kain breadcrumb",
+  "tag": null,
+  "settings": [],
+  "presets": [{ "name": "Kain breadcrumb" }]
+}
+{% endschema %}

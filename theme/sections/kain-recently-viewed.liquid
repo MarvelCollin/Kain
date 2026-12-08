@@ -1,0 +1,42 @@
+{%- liquid
+  assign is_fragment = false
+  if search.performed
+    assign is_fragment = true
+  endif
+-%}
+{%- if is_fragment -%}
+  <ul class="kn-rv__list" role="list">
+    {%- for item in search.results limit: 8 -%}
+      {%- if item.object_type == 'product' -%}
+        <li>{% render 'kn-card', product: item, sizes: '(min-width: 990px) 22vw, 45vw' %}</li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- else -%}
+  <kn-recently-viewed
+    class="kn-rv"
+    data-section="{{ section.id }}"
+    data-exclude="{{ product.id }}"
+    data-search-url="{{ routes.search_url }}"
+    hidden
+  >
+    <div class="kn-rail__head">
+      <h2 class="kn-h3">{{ section.settings.heading }}</h2>
+      <p class="kn-kicker">{{ section.settings.kicker }}</p>
+    </div>
+    <div class="kn-rv__slot"></div>
+  </kn-recently-viewed>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kain recently viewed",
+  "tag": "div",
+  "class": "kn-section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Recently viewed" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Pick up where you left off" }
+  ],
+  "presets": [{ "name": "Kain recently viewed" }]
+}
+{% endschema %}

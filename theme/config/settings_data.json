@@ -110,7 +110,11 @@
     },
     "quick_add": true,
     "mobile_quick_add": true,
-    "show_second_image_on_hover": true
+    "show_second_image_on_hover": true,
+    "kn_free_shipping_threshold": 150,
+    "kn_upsell_collection": "jersey-and-knits",
+    "kn_upsell_heading": "// Goes well with",
+    "kn_reveals": true
   },
   "presets": {
     "Horizon": {

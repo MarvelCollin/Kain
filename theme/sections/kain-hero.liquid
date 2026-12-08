@@ -1,0 +1,91 @@
+{%- liquid
+  assign image = section.settings.image
+  assign is_first = false
+  if section.index == 1
+    assign is_first = true
+  endif
+-%}
+<section
+  class="kn-hero kn-hero--{{ section.settings.height }} kn-tone-light"
+  style="--kn-overlay: {{ section.settings.overlay | divided_by: 100.0 }}; --kn-focal: {{ image.presentation.focal_point | default: '50% 50%' }};"
+>
+  <div class="kn-hero__media">
+    {%- if image != blank -%}
+      {%- if is_first -%}
+        {{
+          image
+          | image_url: width: 3200
+          | image_tag:
+            widths: '640, 828, 1080, 1440, 1920, 2400, 3200',
+            sizes: '100vw',
+            loading: 'eager',
+            fetchpriority: 'high',
+            preload: true,
+            class: 'kn-hero__img',
+            alt: image.alt
+        }}
+      {%- else -%}
+        {{
+          image
+          | image_url: width: 3200
+          | image_tag:
+            widths: '640, 828, 1080, 1440, 1920, 2400, 3200',
+            sizes: '100vw',
+            loading: 'lazy',
+            class: 'kn-hero__img',
+            alt: image.alt
+        }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'kn-hero__img kn-placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="kn-hero__stage">
+    <div class="kn-hero__copy">
+      {%- if section.settings.kicker != blank -%}
+        <p class="kn-kicker">{{ section.settings.kicker }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        {%- if is_first -%}
+          <h1 class="kn-display">{{ section.settings.heading }}</h1>
+        {%- else -%}
+          <h2 class="kn-display">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+      {%- endif -%}
+      {%- if section.settings.text != blank -%}
+        <p class="kn-hero__text">{{ section.settings.text }}</p>
+      {%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        {% render 'kn-button', label: section.settings.button_label, url: section.settings.button_link, tone: 'light' %}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kain hero",
+  "tag": "div",
+  "class": "kn-section kn-section--hero",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    {
+      "type": "select",
+      "id": "height",
+      "label": "Height",
+      "options": [
+        { "value": "full", "label": "Full screen" },
+        { "value": "tall", "label": "Tall" }
+      ],
+      "default": "full"
+    },
+    { "type": "range", "id": "overlay", "label": "Overlay", "min": 0, "max": 60, "step": 5, "unit": "%", "default": 20 },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "Season 04" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Cloth for long days" },
+    { "type": "text", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Shop new in" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "presets": [{ "name": "Kain hero" }]
+}
+{% endschema %}

@@ -1,102 +1,55 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */{
+{
   "sections": {
-    "hero_jVaWmY": {
-      "type": "hero",
+    "hero": {
+      "type": "kain-hero",
+      "settings": {
+        "image": "shopify://shop_images/kain-editorial-linen-walk.jpg",
+        "height": "full",
+        "overlay": 20,
+        "kicker": "// Season 04 · Linen and indigo",
+        "heading": "Cloth for long, warm days",
+        "text": "Linen, denim and plain good basics, cut in small runs and made to be worn hard.",
+        "button_label": "Shop new in",
+        "button_link": "shopify://collections/new-in"
+      }
+    },
+    "tiles": {
+      "type": "kain-split-tiles",
       "blocks": {
-        "text_YLPk4p": {
-          "type": "text",
-          "name": "t:names.heading",
+        "tile_1": {
+          "type": "tile",
           "settings": {
-            "text": "<p>Browse our latest products</p>",
-            "text_color": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "max_width": "normal",
-            "alignment": "left",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
+            "image": "shopify://shop_images/kain-editorial-linen-folded-stack.jpg",
+            "kicker": "// The linen room",
+            "heading": "Linen, washed until it gives",
+            "text": "Lithuanian flax, garment dyed in six earth colours.",
+            "button_label": "Shop linen",
+            "link": "shopify://collections/linen"
+          }
         },
-        "button_H9gpTf": {
-          "type": "button",
-          "name": "t:names.button",
+        "tile_2": {
+          "type": "tile",
           "settings": {
-            "label": "Shop all",
-            "link": "shopify://collections/all",
-            "open_in_new_tab": false,
-            "style_class": "button-custom",
-            "custom_button_background": "rgba(0,0,0,0)",
-            "custom_button_text": "{{ settings.color_palette.background }}",
-            "custom_button_border": "{{ settings.color_palette.background }}",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
+            "image": "shopify://shop_images/kain-editorial-denim-stack.jpg",
+            "kicker": "// The denim shelf",
+            "heading": "Denim that keeps the record",
+            "text": "Okayama selvedge, rinsed once and left for you to fade.",
+            "button_label": "Shop denim",
+            "link": "shopify://collections/denim"
+          }
         }
       },
       "block_order": [
-        "text_YLPk4p",
-        "button_H9gpTf"
+        "tile_1",
+        "tile_2"
       ],
-      "name": "t:names.hero",
-      "settings": {
-        "media_type_1": "image",
-        "media_type_2": "image",
-        "stack_media_on_mobile": false,
-        "custom_mobile_media": false,
-        "media_type_1_mobile": "image",
-        "media_type_2_mobile": "image",
-        "open_in_new_tab": false,
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "space-between",
-        "vertical_alignment": "flex-end",
-        "align_baseline": true,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "flex-end",
-        "gap": 24,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "background_color": "rgba(0,0,0,0)",
-        "toggle_overlay": true,
-        "overlay_color": "#12121266",
-        "overlay_style": "solid",
-        "gradient_direction": "to bottom",
-        "blurred_reflection": false,
-        "reflection_opacity": 75,
-        "padding-block-start": 100,
-        "padding-block-end": 72
-      }
+      "settings": {}
     },
-    "product_list_fa6P9H": {
+    "new_in": {
       "type": "product-list",
       "blocks": {
         "static-header": {
           "type": "_product-list-content",
-          "name": "t:names.header",
           "static": true,
           "settings": {
             "content_direction": "row",
@@ -104,81 +57,50 @@
             "horizontal_alignment": "space-between",
             "vertical_alignment": "flex-end",
             "align_baseline": true,
-            "horizontal_alignment_flex_direction_column": "flex-start",
-            "vertical_alignment_flex_direction_column": "center",
             "gap": 12,
             "width": "fill",
-            "custom_width": 100,
             "width_mobile": "fill",
-            "custom_width_mobile": 100,
             "height": "fit",
-            "custom_height": 100,
-            "background_media": "none",
-            "video_position": "cover",
-            "background_image_position": "cover",
-            "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
-            "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
             "padding-inline-start": 0,
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_list_text_YFtzcL": {
+            "heading": {
               "type": "_product-list-text",
-              "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<p>// 01 New in</p><h3>New this season</h3>",
                 "width": "fit-content",
-                "max_width": "normal",
                 "alignment": "left",
-                "type_preset": "h4",
-                "font": "var(--font-body--family)",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
+                "type_preset": "h3",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
             },
-            "product_list_button_MWeP9V": {
+            "button": {
               "type": "_product-list-button",
-              "name": "t:names.product_list_button",
               "settings": {
-                "label": "View all",
-                "open_in_new_tab": false,
+                "label": "Shop all new in",
                 "style_class": "link",
                 "width": "fit-content",
-                "custom_width": 100,
-                "width_mobile": "fit-content",
-                "custom_width_mobile": 100
-              },
-              "blocks": {}
+                "width_mobile": "fit-content"
+              }
             }
           },
           "block_order": [
-            "product_list_text_YFtzcL",
-            "product_list_button_MWeP9V"
+            "heading",
+            "button"
           ]
         },
         "static-product-card": {
           "type": "_product-card",
-          "name": "t:names.product_card",
           "static": true,
           "settings": {
-            "product_card_gap": 4,
+            "product_card_gap": 6,
             "border": "none",
-            "border_width": 1,
-            "border_opacity": 100,
             "border_radius": 0,
             "padding-block-start": 0,
             "padding-block-end": 0,
@@ -186,100 +108,413 @@
             "padding-inline-end": 0
           },
           "blocks": {
-            "product_card_gallery_677WP3": {
+            "gallery": {
               "type": "_product-card-gallery",
-              "name": "t:names.product_card_media",
               "settings": {
-                "image_ratio": "adapt",
+                "image_ratio": "portrait",
                 "border": "none",
-                "border_width": 1,
-                "border_opacity": 100,
                 "border_radius": 0,
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
             },
-            "product_title_YXxMTj": {
+            "title": {
               "type": "product-title",
-              "name": "t:names.product_title",
               "settings": {
                 "width": "100%",
-                "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "rte",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 4,
+                "font_size": "0.8125rem",
+                "padding-block-start": 6,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
             },
-            "price_JQzVV4": {
+            "price": {
               "type": "price",
-              "name": "t:names.product_price",
               "settings": {
                 "show_sale_price_first": true,
-                "show_installments": false,
-                "show_tax_info": false,
-                "type_preset": "h6",
+                "type_preset": "paragraph",
                 "width": "100%",
                 "alignment": "left",
                 "font": "var(--font-body--family)",
-                "font_size": "1rem",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
+                "font_size": "0.8125rem",
                 "padding-block-start": 0,
                 "padding-block-end": 0,
                 "padding-inline-start": 0,
                 "padding-inline-end": 0
-              },
-              "blocks": {}
+              }
+            },
+            "swatches": {
+              "type": "swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "product_swatches_padding_top": 2
+              }
             }
           },
           "block_order": [
-            "product_card_gallery_677WP3",
-            "product_title_YXxMTj",
-            "price_JQzVV4"
+            "gallery",
+            "title",
+            "price",
+            "swatches"
           ]
         }
       },
-      "name": "t:names.product_list",
       "settings": {
-        "collection": "all",
-        "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "collection": "new-in",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
         "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 8,
-        "rows_gap": 24,
+        "columns_gap": 30,
+        "rows_gap": 40,
         "icons_style": "arrow",
-        "icons_shape": "none",
-        "section_width": "page-width",
+        "icons_shape": "square",
+        "section_width": "full-width",
         "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "gap": 24,
         "background_color": "{{ settings.color_palette.background }}",
-        "padding-block-start": 48,
-        "padding-block-end": 48
+        "padding-block-start": 90,
+        "padding-block-end": 90
+      }
+    },
+    "feature": {
+      "type": "kain-sticky-feature",
+      "blocks": {
+        "fact_1": {
+          "type": "fact",
+          "settings": {
+            "title": "Woven slowly",
+            "text": "Our linen runs on narrow looms at a third of modern speed, so the yarn keeps its slub and the cloth keeps its weight."
+          }
+        },
+        "fact_2": {
+          "type": "fact",
+          "settings": {
+            "title": "Dyed as a garment",
+            "text": "We sew first and dye after. Seams take the colour a shade deeper and nothing shrinks after it reaches you."
+          }
+        },
+        "fact_3": {
+          "type": "fact",
+          "settings": {
+            "title": "Rope-dyed indigo",
+            "text": "The denim yarn is dipped in indigo again and again, leaving a white core that shows through as it wears."
+          }
+        },
+        "fact_4": {
+          "type": "fact",
+          "settings": {
+            "title": "Mended for free",
+            "text": "Split a seam or wear through a knee and we will repair it, for as long as you own the piece."
+          }
+        }
+      },
+      "block_order": [
+        "fact_1",
+        "fact_2",
+        "fact_3",
+        "fact_4"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/kain-editorial-loom.jpg",
+        "kicker": "// How it is made",
+        "heading": "Slow cloth, short runs",
+        "text": "<p>Every Kain piece starts as a bolt of cloth we chose by hand. We make each style in runs of a few hundred, then we stop.</p>",
+        "button_label": "Read about our cloth",
+        "button_link": "shopify://pages/about"
+      }
+    },
+    "highlights": {
+      "type": "kain-highlights",
+      "blocks": {
+        "item_1": {
+          "type": "item",
+          "settings": {
+            "collection": "linen",
+            "image": "shopify://shop_images/kain-editorial-linen-closeup.jpg",
+            "caption": "// 230 gsm Lithuanian linen"
+          }
+        },
+        "item_2": {
+          "type": "item",
+          "settings": {
+            "collection": "denim",
+            "image": "shopify://shop_images/kain-editorial-denim-selvedge.jpg",
+            "caption": "// 13.5 oz Okayama selvedge"
+          }
+        },
+        "item_3": {
+          "type": "item",
+          "settings": {
+            "collection": "tops",
+            "image": "shopify://shop_images/kain-editorial-shirt-rail.jpg",
+            "caption": "// Shirts, tees and polos"
+          }
+        },
+        "item_4": {
+          "type": "item",
+          "settings": {
+            "collection": "bottoms",
+            "image": "shopify://shop_images/kain-editorial-rolled-cuff.jpg",
+            "caption": "// Trousers, chinos and shorts"
+          }
+        },
+        "item_5": {
+          "type": "item",
+          "settings": {
+            "collection": "outerwear",
+            "image": "shopify://shop_images/kain-editorial-pattern-table.jpg",
+            "caption": "// Cut on our own patterns"
+          }
+        },
+        "item_6": {
+          "type": "item",
+          "settings": {
+            "collection": "jersey-and-knits",
+            "image": "shopify://shop_images/kain-editorial-jersey-texture.jpg",
+            "caption": "// Loopback and jersey"
+          }
+        }
+      },
+      "block_order": [
+        "item_1",
+        "item_2",
+        "item_3",
+        "item_4",
+        "item_5",
+        "item_6"
+      ],
+      "settings": {
+        "kicker": "// Shop by cloth",
+        "text": "Six families of cloth, chosen for how they wear in heat and how they look in five years."
+      }
+    },
+    "denim_rail": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "gap": 12,
+            "width": "fill",
+            "width_mobile": "fill",
+            "height": "fit",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "heading": {
+              "type": "_product-list-text",
+              "settings": {
+                "text": "<p>// 02 Denim</p><h3>The denim edit</h3>",
+                "width": "fit-content",
+                "alignment": "left",
+                "type_preset": "h3",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "button": {
+              "type": "_product-list-button",
+              "settings": {
+                "label": "Shop all denim",
+                "style_class": "link",
+                "width": "fit-content",
+                "width_mobile": "fit-content"
+              }
+            }
+          },
+          "block_order": [
+            "heading",
+            "button"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 6,
+            "border": "none",
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "gallery": {
+              "type": "_product-card-gallery",
+              "settings": {
+                "image_ratio": "portrait",
+                "border": "none",
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "title": {
+              "type": "product-title",
+              "settings": {
+                "width": "100%",
+                "alignment": "left",
+                "type_preset": "rte",
+                "font": "var(--font-body--family)",
+                "font_size": "0.8125rem",
+                "padding-block-start": 6,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "price": {
+              "type": "price",
+              "settings": {
+                "show_sale_price_first": true,
+                "type_preset": "paragraph",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "0.8125rem",
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              }
+            },
+            "swatches": {
+              "type": "swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "product_swatches_padding_top": 2
+              }
+            }
+          },
+          "block_order": [
+            "gallery",
+            "title",
+            "price",
+            "swatches"
+          ]
+        }
+      },
+      "settings": {
+        "collection": "denim",
+        "layout_type": "carousel",
+        "carousel_on_mobile": true,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 30,
+        "rows_gap": 40,
+        "icons_style": "arrow",
+        "icons_shape": "square",
+        "section_width": "full-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 24,
+        "background_color": "{{ settings.color_palette.background }}",
+        "padding-block-start": 90,
+        "padding-block-end": 90
+      }
+    },
+    "stack": {
+      "type": "kain-stacked-cards",
+      "blocks": {
+        "card_1": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/kain-editorial-indigo-yarn.jpg",
+            "media_side": "right",
+            "panel_color": "#1f2b47",
+            "kicker": "// 01 The mill",
+            "heading": "Where the colour starts",
+            "text": "<p>Our denim mill in Okayama still rope-dyes its yarn. It takes longer and costs more, and it is the reason the fades come out sharp instead of muddy.</p>",
+            "button_label": "Shop denim",
+            "link": "shopify://collections/denim"
+          }
+        },
+        "card_2": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/kain-editorial-sunlit-workroom.jpg",
+            "media_side": "left",
+            "panel_color": "#1c1b18",
+            "kicker": "// 02 The workroom",
+            "heading": "Cut and sewn in small runs",
+            "text": "<p>Patterns are drafted in our studio and graded by hand. Each run is a few hundred pieces, sewn by a workshop we visit every season.</p>",
+            "button_label": "Our cloth",
+            "link": "shopify://pages/about"
+          }
+        },
+        "card_3": {
+          "type": "card",
+          "settings": {
+            "image": "shopify://shop_images/kain-editorial-sunlit-bedroom.jpg",
+            "media_side": "right",
+            "panel_color": "#4a3d30",
+            "kicker": "// 03 The long wear",
+            "heading": "Better in the fifth summer",
+            "text": "<p>Linen softens, denim fades, loopback relaxes. We design for the version you will have in five years, then we fix it if it breaks.</p>",
+            "button_label": "Shop linen",
+            "link": "shopify://collections/linen"
+          }
+        }
+      },
+      "block_order": [
+        "card_1",
+        "card_2",
+        "card_3"
+      ],
+      "settings": {}
+    },
+    "quote": {
+      "type": "kain-quote",
+      "settings": {
+        "image": "shopify://shop_images/kain-editorial-coast-dunes.jpg",
+        "overlay": 35,
+        "quote": "We would rather make one shirt you wear for ten summers than ten you forget by autumn.",
+        "cite": "// The Kain workroom"
+      }
+    },
+    "recent": {
+      "type": "kain-recently-viewed",
+      "settings": {
+        "heading": "Recently viewed",
+        "kicker": "// Pick up where you left off"
       }
     }
   },
   "order": [
-    "hero_jVaWmY",
-    "product_list_fa6P9H"
+    "hero",
+    "tiles",
+    "new_in",
+    "feature",
+    "highlights",
+    "denim_rail",
+    "stack",
+    "quote",
+    "recent"
   ]
 }

@@ -1,0 +1,72 @@
+<section class="kn-feature kn-tone-light">
+  <div class="kn-feature__media" aria-hidden="true">
+    <div class="kn-feature__pin">
+      {%- if section.settings.image != blank -%}
+        {{
+          section.settings.image
+          | image_url: width: 3000
+          | image_tag:
+            widths: '640, 1080, 1440, 1920, 2400, 3000',
+            sizes: '100vw',
+            loading: 'lazy',
+            class: 'kn-feature__img',
+            alt: ''
+        }}
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'kn-feature__img kn-placeholder' }}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="kn-feature__body">
+    <div class="kn-feature__intro kn-reveal">
+      {%- if section.settings.kicker != blank -%}<p class="kn-kicker">{{ section.settings.kicker }}</p>{%- endif -%}
+      <h2 class="kn-display kn-display--md">{{ section.settings.heading }}</h2>
+      {%- if section.settings.text != blank -%}<div class="kn-feature__text">{{ section.settings.text }}</div>{%- endif -%}
+      {%- if section.settings.button_label != blank -%}
+        {% render 'kn-button', label: section.settings.button_label, url: section.settings.button_link, tone: 'light' %}
+      {%- endif -%}
+    </div>
+    <ol class="kn-feature__facts">
+      {%- for block in section.blocks -%}
+        <li class="kn-fact kn-reveal" style="--kn-delay: {{ forloop.index0 | times: 80 }}ms" {{ block.shopify_attributes }}>
+          <span class="kn-fact__num">// {{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+          <h3 class="kn-fact__title">{{ block.settings.title }}</h3>
+          <p class="kn-fact__text">{{ block.settings.text }}</p>
+        </li>
+      {%- endfor -%}
+    </ol>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kain sticky feature",
+  "tag": "div",
+  "class": "kn-section",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Pinned image" },
+    { "type": "text", "id": "kicker", "label": "Kicker", "default": "How it is made" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Slow cloth, short runs" },
+    { "type": "richtext", "id": "text", "label": "Text" },
+    { "type": "text", "id": "button_label", "label": "Button label" },
+    { "type": "url", "id": "button_link", "label": "Button link" }
+  ],
+  "blocks": [
+    {
+      "type": "fact",
+      "name": "Fact",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Woven slowly" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Narrow looms run at a third of modern speed, which leaves the yarn its character." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kain sticky feature",
+      "blocks": [{ "type": "fact" }, { "type": "fact" }, { "type": "fact" }, { "type": "fact" }]
+    }
+  ]
+}
+{% endschema %}

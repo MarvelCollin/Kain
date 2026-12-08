@@ -1,0 +1,185 @@
+{%- liquid
+  assign product_resource = closest.product
+  assign size_option = null
+  for option in product_resource.options_with_values
+    assign option_name = option.name | downcase
+    if option_name == 'size'
+      assign size_option = option
+    endif
+  endfor
+
+  assign fit = 'regular'
+  for tag in product_resource.tags
+    if tag contains 'fit:'
+      assign fit = tag | remove: 'fit:' | strip
+    endif
+  endfor
+
+  assign type = product_resource.type | downcase
+  assign is_bottom = false
+  if type == 'bottoms'
+    assign is_bottom = true
+  endif
+  assign is_short = false
+  if product_resource.handle contains 'short'
+    assign is_short = true
+  endif
+  assign dialog_id = 'KainSizeGuide-' | append: block.id
+-%}
+{%- if size_option -%}
+  <div class="kn-sg" {{ block.shopify_attributes }}>
+    <button type="button" class="kn-sg__open" data-kn-open="{{ dialog_id }}" data-kn-tab="0">
+      {{ block.settings.size_label }}
+    </button>
+    <button type="button" class="kn-sg__open" data-kn-open="{{ dialog_id }}" data-kn-tab="2">
+      {{ block.settings.fit_label }}
+    </button>
+
+    <dialog class="kn-drawer" id="{{ dialog_id }}" aria-labelledby="{{ dialog_id }}-title">
+      <div class="kn-drawer__inner">
+        <header class="kn-drawer__head">
+          <div>
+            <p class="kn-kicker">{{ product_resource.title }}</p>
+            <h2 class="kn-h3" id="{{ dialog_id }}-title">{{ block.settings.size_label }}</h2>
+          </div>
+          <button type="button" class="kn-drawer__close" data-kn-close aria-label="Close">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="1.2"/></svg>
+          </button>
+        </header>
+        <div class="kn-tabs" role="tablist" aria-label="{{ block.settings.size_label }}">
+          <button type="button" role="tab" class="kn-tabs__tab" id="{{ dialog_id }}-t0" aria-controls="{{ dialog_id }}-p0" aria-selected="true">Measurements</button>
+          <button type="button" role="tab" class="kn-tabs__tab" id="{{ dialog_id }}-t1" aria-controls="{{ dialog_id }}-p1" aria-selected="false" tabindex="-1">How to measure</button>
+          <button type="button" role="tab" class="kn-tabs__tab" id="{{ dialog_id }}-t2" aria-controls="{{ dialog_id }}-p2" aria-selected="false" tabindex="-1">Fit</button>
+        </div>
+
+        <section class="kn-tabs__panel" role="tabpanel" id="{{ dialog_id }}-p0" aria-labelledby="{{ dialog_id }}-t0">
+          <p class="kn-sg__note">Garment measurements in centimetres, laid flat and doubled where it says so. Our {{ fit }} fit is cut to these numbers.</p>
+          <div class="kn-sg__scroll">
+            <table class="kn-sg__table">
+              <thead>
+                <tr>
+                  <th scope="col">Size</th>
+                  {%- if is_bottom -%}
+                    <th scope="col">Waist</th>
+                    <th scope="col">Hip</th>
+                    <th scope="col">Inseam</th>
+                    <th scope="col">Leg opening</th>
+                  {%- else -%}
+                    <th scope="col">Chest</th>
+                    <th scope="col">Length</th>
+                    <th scope="col">Sleeve</th>
+                    <th scope="col">Shoulder</th>
+                  {%- endif -%}
+                </tr>
+              </thead>
+              <tbody>
+                {%- for value in size_option.values -%}
+                  {%- liquid
+                    assign v = value | append: ''
+                    assign i = forloop.index0
+                    if is_bottom
+                      case v
+                        when '28'
+                          assign a = 72
+                        when '30'
+                          assign a = 77
+                        when '32'
+                          assign a = 82
+                        when '34'
+                          assign a = 87
+                        when '36'
+                          assign a = 92
+                        when 'S'
+                          assign a = 74
+                        when 'M'
+                          assign a = 80
+                        when 'L'
+                          assign a = 86
+                        else
+                          assign a = 92
+                      endcase
+                      assign b = a | plus: 26
+                      if is_short
+                        assign c = 18
+                      else
+                        assign c = 81
+                      endif
+                      assign d = i | times: 0.5 | plus: 19
+                    else
+                      assign a = i | times: 6 | plus: 106
+                      if fit == 'boxy' or fit == 'relaxed'
+                        assign a = a | plus: 4
+                      endif
+                      assign b = i | times: 2 | plus: 70
+                      assign c = i | plus: 62
+                      assign d = i | times: 1.5 | plus: 45
+                    endif
+                  -%}
+                  <tr>
+                    <th scope="row">{{ v }}</th>
+                    <td>{{ a }}</td>
+                    <td>{{ b }}</td>
+                    <td>{{ c }}</td>
+                    <td>{{ d }}</td>
+                  </tr>
+                {%- endfor -%}
+              </tbody>
+            </table>
+          </div>
+          <p class="kn-sg__note">Between sizes? {% if fit == 'relaxed' or fit == 'boxy' or fit == 'wide' %}This one is generous, so take the smaller.{% else %}Take the larger and let it wear in.{% endif %}</p>
+        </section>
+
+        <section class="kn-tabs__panel" role="tabpanel" id="{{ dialog_id }}-p1" aria-labelledby="{{ dialog_id }}-t1" hidden>
+          <ol class="kn-sg__steps">
+            {%- if is_bottom -%}
+              <li><strong>Waist.</strong> Measure around your natural waist, where trousers usually sit, keeping the tape flat.</li>
+              <li><strong>Hip.</strong> Stand with feet together and measure around the fullest part of your seat.</li>
+              <li><strong>Inseam.</strong> Take a pair that fits well, lay them flat and measure from the crotch seam to the hem.</li>
+            {%- else -%}
+              <li><strong>Chest.</strong> Measure around the fullest part of your chest, under the arms, with the tape level.</li>
+              <li><strong>Length.</strong> From the highest point of the shoulder down to where you want the hem to sit.</li>
+              <li><strong>Sleeve.</strong> From the centre back of the neck, over the shoulder and down to the wrist bone.</li>
+            {%- endif -%}
+          </ol>
+          <p class="kn-sg__note">{{ block.settings.measure_note }}</p>
+        </section>
+
+        <section class="kn-tabs__panel" role="tabpanel" id="{{ dialog_id }}-p2" aria-labelledby="{{ dialog_id }}-t2" hidden>
+          <ul class="kn-fit" role="list">
+            {%- assign fits = 'tapered,straight,regular,relaxed,wide' | split: ',' -%}
+            {%- if is_bottom == false -%}{%- assign fits = 'slim,regular,relaxed,boxy' | split: ',' -%}{%- endif -%}
+            {%- for f in fits -%}
+              <li class="kn-fit__step{% if f == fit %} is-current{% endif %}">
+                <span class="kn-fit__dot" aria-hidden="true"></span>
+                <span>{{ f | capitalize }}</span>
+              </li>
+            {%- endfor -%}
+          </ul>
+          <p class="kn-sg__fit">
+            {%- case fit -%}
+              {%- when 'relaxed' -%}Relaxed: room through the body and an easy drop at the shoulder. Wear it open over a tee or buttoned on its own.
+              {%- when 'boxy' -%}Boxy: wide and slightly cropped, so it sits straight off the shoulders instead of clinging.
+              {%- when 'wide' -%}Wide: a high rise and a full, straight leg that moves when you walk.
+              {%- when 'tapered' -%}Tapered: easy through the seat and thigh, narrowing to a clean ankle.
+              {%- when 'straight' -%}Straight: the same width from knee to hem, with a mid rise.
+              {%- else -%}Regular: close to the body without pulling, true to size.
+            {%- endcase -%}
+          </p>
+        </section>
+      </div>
+    </dialog>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kain size guide",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "size_label", "label": "Size link label", "default": "Size guide" },
+    { "type": "text", "id": "fit_label", "label": "Fit link label", "default": "Fit guide" },
+    { "type": "text", "id": "measure_note", "label": "Measuring note", "default": "Still unsure? Write to us with your height and usual size and we will reply within a day." }
+  ],
+  "presets": [{ "name": "Kain size guide" }]
+}
+{% endschema %}

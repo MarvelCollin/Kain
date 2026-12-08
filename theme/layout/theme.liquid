@@ -21,6 +21,11 @@
     {%- render 'stylesheets' -%}
     {%- render 'card-hover-effect-styles' -%}
     {%- render 'scripts' -%}
+    {{ 'kain.css' | asset_url | stylesheet_tag }}
+    {%- if settings.kn_reveals -%}
+      <script>document.documentElement.classList.add('kn-js');</script>
+    {%- endif -%}
+    <script src="{{ 'kain.js' | asset_url }}" type="module"></script>
     {%- render 'theme-styles-variables' -%}
     {%- render 'color-palette' -%}
 

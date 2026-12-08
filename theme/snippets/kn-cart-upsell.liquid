@@ -1,0 +1,34 @@
+{%- liquid
+  assign source = settings.kn_upsell_collection
+  assign in_cart = cart.items | map: 'product_id' | join: ','
+  assign in_cart = ',' | append: in_cart | append: ','
+  assign shown = 0
+-%}
+{%- if source != blank and source.products_count > 0 -%}
+  <div class="kn-upsell">
+    <p class="kn-kicker">{{ settings.kn_upsell_heading }}</p>
+    <ul class="kn-upsell__list" role="list">
+      {%- for item in source.products -%}
+        {%- assign needle = ',' | append: item.id | append: ',' -%}
+        {%- if shown < 3 and item.available -%}
+          {%- unless in_cart contains needle -%}
+            {%- assign shown = shown | plus: 1 -%}
+            {%- assign variant = item.selected_or_first_available_variant -%}
+            <li class="kn-upsell__item">
+              <a class="kn-upsell__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+                {%- if item.featured_media -%}
+                  {{ item.featured_media.preview_image | image_url: width: 160 | image_tag: widths: '80, 120, 160', sizes: '64px', loading: 'lazy', alt: '' }}
+                {%- endif -%}
+              </a>
+              <span class="kn-upsell__meta">
+                <a class="kn-upsell__title" href="{{ item.url }}">{{ item.title }}</a>
+                <span class="kn-upsell__price">{{ variant.price | money }}{% if item.has_only_default_variant == false %} · {{ variant.title }}{% endif %}</span>
+              </span>
+              <button type="button" class="kn-upsell__add" data-kn-upsell="{{ variant.id }}" aria-label="Add {{ item.title }}, {{ variant.title }}">Add</button>
+            </li>
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+{%- endif -%}

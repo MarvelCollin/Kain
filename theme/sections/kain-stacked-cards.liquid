@@ -1,0 +1,76 @@
+<section class="kn-stack">
+  {%- for block in section.blocks -%}
+    <article
+      class="kn-stack__card kn-stack__card--{{ block.settings.media_side }}"
+      style="--kn-i: {{ forloop.index0 }}; --kn-panel: {{ block.settings.panel_color }};"
+      {{ block.shopify_attributes }}
+    >
+      <div class="kn-stack__media">
+        {%- if block.settings.image != blank -%}
+          {{
+            block.settings.image
+            | image_url: width: 2000
+            | image_tag:
+              widths: '480, 750, 1000, 1400, 2000',
+              sizes: '(min-width: 990px) 50vw, 100vw',
+              loading: 'lazy',
+              class: 'kn-stack__img',
+              alt: block.settings.image.alt
+          }}
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'kn-stack__img kn-placeholder' }}
+        {%- endif -%}
+      </div>
+      <div class="kn-stack__panel kn-tone-light">
+        <div class="kn-stack__copy">
+          <p class="kn-kicker">{{ block.settings.kicker }}</p>
+          <h2 class="kn-h2">{{ block.settings.heading }}</h2>
+          {%- if block.settings.text != blank -%}<div class="kn-stack__text">{{ block.settings.text }}</div>{%- endif -%}
+          {%- if block.settings.button_label != blank -%}
+            {% render 'kn-button', label: block.settings.button_label, url: block.settings.link, tone: 'light' %}
+          {%- endif -%}
+        </div>
+      </div>
+    </article>
+  {%- endfor -%}
+</section>
+
+{% schema %}
+{
+  "name": "Kain stacked cards",
+  "tag": "div",
+  "class": "kn-section",
+  "max_blocks": 5,
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "settings": [
+        { "type": "image_picker", "id": "image", "label": "Image" },
+        {
+          "type": "select",
+          "id": "media_side",
+          "label": "Image side",
+          "options": [
+            { "value": "left", "label": "Left" },
+            { "value": "right", "label": "Right" }
+          ],
+          "default": "right"
+        },
+        { "type": "color", "id": "panel_color", "label": "Panel colour", "default": "#1c1b18" },
+        { "type": "text", "id": "kicker", "label": "Kicker", "default": "The mill" },
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Where the cloth starts" },
+        { "type": "richtext", "id": "text", "label": "Text" },
+        { "type": "text", "id": "button_label", "label": "Button label" },
+        { "type": "url", "id": "link", "label": "Link" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kain stacked cards",
+      "blocks": [{ "type": "card" }, { "type": "card" }, { "type": "card" }]
+    }
+  ]
+}
+{% endschema %}
