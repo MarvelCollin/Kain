@@ -395,6 +395,16 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
   gap: var(--kn-gutter);
 }
 
+@supports (grid-template-rows: subgrid) {
+  .kn-feature__facts .kn-fact {
+    display: grid;
+    grid-row: span 3;
+    grid-template-rows: subgrid;
+    row-gap: 10px;
+    align-content: start;
+  }
+}
+
 @media screen and (min-width: 750px) {
   .kn-feature__facts { grid-template-columns: repeat(2, 1fr); }
 }
@@ -408,7 +418,6 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
   flex-direction: column;
   gap: 10px;
   padding: 22px;
-  min-height: 220px;
   border-radius: 2px;
   background: rgb(245 242 235 / 0.1);
   border: 1px solid rgb(245 242 235 / 0.18);
@@ -421,10 +430,11 @@ h1, h2, h3, h4, .h1, .h2, .h3, .h4 {
   font-size: 11px;
   letter-spacing: 0.06em;
   opacity: 0.8;
+  padding-bottom: clamp(28px, 5vw, 72px);
 }
 
 .kn-fact__title {
-  margin: auto 0 0;
+  margin: 0;
   font-size: 1.25rem;
   font-weight: 400;
   line-height: 1.2;
